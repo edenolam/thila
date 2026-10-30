@@ -17,6 +17,14 @@ docker cp "$container_id:/var/www/html/." "$build_dir/thila/"
 mv "$build_dir/thila/public" "$build_dir/public_html"
 rm -rf "$build_dir/thila/var"
 mkdir -p "$build_dir/thila/var" "$build_dir/public_html/uploads/images"
+# Le choix PHP est propre à cette livraison Hostinger, sans toucher au Docker local.
+cat > "$build_dir/hostinger-php.conf" <<'PHP_HANDLER'
+<FilesMatch "\.php$">
+    SetHandler application/x-lsphp84
+</FilesMatch>
+PHP_HANDLER
+cat "$build_dir/public_html/.htaccess" >> "$build_dir/hostinger-php.conf"
+mv "$build_dir/hostinger-php.conf" "$build_dir/public_html/.htaccess"
 # Le projet Symfony et ses dépendances restent hors de public_html.
 sed "s@dirname(__DIR__).'/vendor/autoload_runtime.php'@dirname(__DIR__).'/thila/vendor/autoload_runtime.php'@" "$build_dir/public_html/index.php" > "$build_dir/index.php"
 mv "$build_dir/index.php" "$build_dir/public_html/index.php"
