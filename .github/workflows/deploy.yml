@@ -1,0 +1,112 @@
+name: Vérification et déploiement thila.eu
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Contrôles (${{ matrix.database }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, mariadb]
+    env:
+      APP_ENV: test
+      APP_SECRET: ci-test-secret-not-for-production
+      DATABASE_URL: 'sqlite:///%kernel.project_dir%/var/test.db'
+      TEST_DATABASE_URL: ${{ matrix.database == 'mariadb' && 'mysql://thila_ci:ci_test_only@127.0.0.1:3306/thila_ci?serverVersion=11.4.0-MariaDB&charset=utf8mb4' || 'sqlite:///%kernel.project_dir%/var/test.db' }}
+    services:
+      database:
+        image: mariadb:11.4
+        env:
+          MARIADB_DATABASE: thila_ci_test
+          MARIADB_USER: thila_ci
+          MARIADB_PASSWORD: ci_test_only
+          MARIADB_RANDOM_ROOT_PASSWORD: '1'
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, pdo_sqlite, intl, dom, mbstring, xml, xmlwriter, fileinfo, zip
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: docker compose config --quiet
+      - run: composer check
+
+  package:
+    name: Préparer la livraison
+    needs: check
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: make hostinger-package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: thila-hostinger-${{ github.sha }}
+          path: dist/thila-hostinger.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Déployer chez la cliente
+    needs: package
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && vars.HOSTINGER_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://thila.eu
+    concurrency:
+      group: thila-eu-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: thila-hostinger-${{ github.sha }}
+          path: dist
+      - name: Configurer le SSH de la cliente
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          install -m 700 -d ~/.ssh
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+      - name: Livrer et vérifier thila.eu
+        env:
+          HOSTINGER_HOST: ${{ vars.HOSTINGER_HOST }}
+          HOSTINGER_PORT: ${{ vars.HOSTINGER_PORT }}
+          HOSTINGER_USER: ${{ vars.HOSTINGER_USER }}
+          HOSTINGER_PUBLIC_DIR: ${{ vars.HOSTINGER_PUBLIC_DIR }}
+          HOSTINGER_APP_ROOT: ${{ vars.HOSTINGER_APP_ROOT }}
+          HOSTINGER_PHP_BIN: ${{ vars.HOSTINGER_PHP_BIN }}
+        run: bash scripts/deploy.sh
+      - name: Effacer la clé du runner
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

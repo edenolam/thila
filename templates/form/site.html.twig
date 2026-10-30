@@ -1,0 +1,11 @@
+{% use 'form_div_layout.html.twig' %}
+{% block form_row %}
+    {% set has_errors = errors|length > 0 %}
+    <div{% with {attr: row_attr|merge({class: (row_attr.class|default('') ~ ' form-row')|trim})} %}{{ block('attributes') }}{% endwith %}>
+        {{ form_label(form) }}
+        {{ form_widget(form, {attr: attr|merge(has_errors ? {'aria-invalid': 'true', 'aria-describedby': id ~ '_errors'} : {})}) }}
+        {% if has_errors %}<div id="{{ id }}_errors" class="field-errors" role="alert">{{ form_errors(form) }}</div>{% endif %}
+        {{ form_help(form) }}
+    </div>
+{% endblock %}
+{% block form_errors %}{% if errors|length %}<ul class="form-errors">{% for error in errors %}<li>{{ error.message }}</li>{% endfor %}</ul>{% endif %}{% endblock %}

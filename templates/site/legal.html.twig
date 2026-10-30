@@ -1,0 +1,3 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ section ? section.title : 'Informations' }} | THILA{% endblock %}
+{% block body %}<section class="legal-page"><div class="container page-intro"><div class="reading"><p class="eyebrow line">THILA · Informations</p><h1>{{ section ? section.title : 'Informations à venir' }}</h1>{% if section %}<p class="lead">{{ section.intro }}</p><div class="rich-text">{{ section.content|editorial_html(2) }}</div>{% endif %}<a class="text-link" href="{{ path('app_home') }}">← Retour à l’accueil</a></div></div></section>{% endblock %}

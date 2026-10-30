@@ -1,0 +1,19 @@
+framework:
+    default_locale: fr
+    csrf_protection: true
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: [x-forwarded-for, x-forwarded-proto, x-forwarded-port]
+    session:
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+    rate_limiter:
+        contact:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
+    html_sanitizer:
+        sanitizers:
+            app.article_sanitizer:
+                allow_safe_elements: true
+                force_https_urls: true

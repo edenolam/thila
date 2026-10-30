@@ -1,0 +1,6 @@
+{% macro title(value) %}{{ value|e|replace({'d’habiter': 'd’<em>habiter</em>', 'parcours singulier': '<em>parcours singulier</em>', 'Ouvrir le champ des possibles.': '<em>Ouvrir le champ des possibles.</em>'})|raw }}{% endmacro %}
+{% macro illustration(article, class = '') %}
+{% set references = {'Entrepreneuriat atypique': 'entrepreneuriat', 'Accessibilité cognitive': 'accessibilite', 'Fonctionnement cognitif': 'fonctionnement'} %}
+{% if article.image %}<img class="{{ class }}" src="{{ asset('uploads/images/' ~ article.image) }}" alt="{{ article.imageAlt }}" loading="lazy" width="1120" height="520">
+{% else %}<img class="{{ class }}" src="{{ asset('assets/reference/' ~ references[article.category]|default('entrepreneuriat') ~ '.jpg') }}" alt="" loading="lazy" width="560" height="260">{% endif %}
+{% endmacro %}

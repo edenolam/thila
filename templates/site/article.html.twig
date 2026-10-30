@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}{% import 'site/_macros.html.twig' as ui %}
+{% block title %}{{ article.title }} | THILA{% endblock %}{% block description %}{{ article.excerpt }}{% endblock %}{% block og_type %}article{% endblock %}
+{% block social_image %}{% if article.image %}<meta property="og:image" content="{{ absolute_url(asset('uploads/images/' ~ article.image)) }}"><meta property="og:image:alt" content="{{ article.imageAlt }}">{% endif %}{% endblock %}
+{% block robots %}{% if preview|default(false) or article.example or site_content.demo %}<meta name="robots" content="noindex,nofollow">{% endif %}{% endblock %}
+{% block body %}
+<article class="article-page">
+    {% if preview|default(false) %}<aside class="preview-banner" aria-label="Aperçu administrateur">Aperçu privé · {{ article.published ? 'Article publié ou programmé' : 'Brouillon' }} · <a href="{{ path('admin_article_edit', {entityId: article.id}) }}">Revenir à l’édition</a></aside>{% endif %}
+    <div class="reading article-reading">
+        <header class="article-header"><a class="text-link" href="{{ path('app_blog') }}">← Retour au blog</a><p class="eyebrow">{{ article.category }}</p><h1>{{ article.title }}</h1><p class="lead">{{ article.excerpt }}</p>{% if article.publishedAt and not article.example %}<p class="article-date">Publié le <time datetime="{{ article.publishedAt|date('Y-m-d') }}">{{ article.publishedAt|date('d/m/Y') }}</time></p>{% endif %}</header>
+        {{ ui.illustration(article, 'article-cover') }}
+        {% if article.example %}<p class="editorial-note">Exemple de mise en page d’un article · contenu à valider par THILA</p>{% endif %}
+        <div class="rich-text article-body">{{ article.content|editorial_html(2) }}</div>
+        <div class="article-end"><a class="button outline" href="{{ path('app_blog') }}">Retour au blog →</a><a class="text-link" href="{{ path('app_home') }}#contact">Poursuivons la réflexion ↗</a></div>
+    </div>
+</article>
+{% endblock %}

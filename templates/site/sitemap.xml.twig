@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for route in ['app_home', 'app_blog', 'app_legal', 'app_privacy'] %}<url><loc>{{ url(route) }}</loc></url>{% endfor %}
+{% for article in articles %}<url><loc>{{ url('app_article', {slug: article.slug}) }}</loc><lastmod>{{ article.publishedAt|date('Y-m-d') }}</lastmod></url>{% endfor %}
+</urlset>

@@ -1,0 +1,61 @@
+# Configuration autonome : ne pas la fusionner avec compose.yaml.
+services:
+  app:
+    build:
+      context: .
+      target: production
+    restart: unless-stopped
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+      APP_SECRET: "${APP_SECRET:?Renseigner APP_SECRET}"
+      DEFAULT_URI: "https://${SITE_DOMAIN:?Renseigner SITE_DOMAIN}"
+      DATABASE_URL: "mysql://${DB_USER:-thila}:${DB_PASSWORD:?Renseigner DB_PASSWORD}@database:3306/${DB_NAME:-thila}?serverVersion=11.4.0-MariaDB&charset=utf8mb4"
+      MAILER_DSN: "${MAILER_DSN:?Renseigner MAILER_DSN}"
+      CONTACT_FROM: "${CONTACT_FROM:?Renseigner CONTACT_FROM}"
+      CONTACT_TO: "${CONTACT_TO:?Renseigner CONTACT_TO}"
+      CONTACT_ENABLED: "1"
+      DEMO_MODE: "0"
+      TRUSTED_PROXIES: REMOTE_ADDR
+    volumes:
+      - production_var:/var/www/html/var
+      - production_uploads:/var/www/html/public/uploads/images
+    depends_on:
+      database:
+        condition: service_healthy
+  database:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: "${DB_NAME:-thila}"
+      MARIADB_USER: "${DB_USER:-thila}"
+      MARIADB_PASSWORD: "${DB_PASSWORD:?Renseigner DB_PASSWORD}"
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?Renseigner DB_ROOT_PASSWORD}"
+    volumes:
+      - production_database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: "${SITE_DOMAIN:?Renseigner SITE_DOMAIN}"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+volumes:
+  production_var:
+  production_uploads:
+  production_database:
+  caddy_data:
+  caddy_config:

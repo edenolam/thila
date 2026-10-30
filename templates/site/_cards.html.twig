@@ -1,0 +1,12 @@
+{% import 'site/_macros.html.twig' as ui %}
+<div class="article-grid">
+{% for article in articles %}
+    <article class="article-card"><a href="{{ path('app_article', {slug: article.slug}) }}" class="article-link">
+        {{ ui.illustration(article) }}
+        <div class="article-info"><p class="eyebrow">{{ article.category }}</p><h{{ card_level|default(3) }} class="article-title">{{ article.title }}</h{{ card_level|default(3) }}><p>{{ article.excerpt }}</p><span class="text-link">Lire l’article <span aria-hidden="true">↗</span></span></div>
+    </a></article>
+{% else %}
+    <div class="empty-state"><span class="spark" aria-hidden="true">✧</span><h3>Un espace pour ouvrir les perspectives.</h3><p>Nos premiers articles arrivent bientôt. En attendant, faisons connaissance.</p><a class="text-link" href="{{ path('app_home') }}#contact">Échangeons ↗</a></div>
+{% endfor %}
+</div>
+{% if site_content.demo and articles|filter(a => a.example)|length %}<p class="editorial-note demo-articles">Exemples éditoriaux de la maquette · à valider avant publication</p>{% endif %}

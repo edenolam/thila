@@ -1,0 +1,50 @@
+{% set site_sections = site_content.sections %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site_sections.seo.title }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ site_sections.seo.intro }}{% endblock %}">
+    <meta name="theme-color" content="#2e5b7f">
+    <link rel="canonical" href="{% block canonical %}{{ absolute_url(app.request.pathInfo) }}{% endblock %}">
+    <meta property="og:site_name" content="THILA">
+    <meta property="og:title" content="{{ block('title') }}">
+    <meta property="og:description" content="{{ block('description') }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:url" content="{{ block('canonical') }}">
+    <meta property="og:locale" content="fr_FR">
+    {% block social_image %}{% endblock %}
+    {% block robots %}{% if site_content.demo %}<meta name="robots" content="noindex,nofollow">{% endif %}{% endblock %}
+    <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
+    <link rel="preload" href="{{ asset('assets/fonts/cormorant-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset('assets/site.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/maquette.css') }}">
+    <script src="{{ asset('assets/site.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="header">
+    <div class="container nav">
+        <a class="brand" href="{{ path('app_home') }}" aria-label="THILA — Accueil">THILA<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
+        <nav id="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_home') }}" {% if app.request.attributes.get('_route') == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
+            <a href="{{ path('app_home') }}#vision">Notre vision</a>
+            <a href="{{ path('app_home') }}#offres">Nos offres</a>
+            <a href="{{ path('app_home') }}#histoire">Notre histoire</a>
+            <a href="{{ path('app_blog') }}" {% if app.request.attributes.get('_route') in ['app_blog', 'app_article'] %}aria-current="page"{% endif %}>Blog</a>
+            <a class="button small" href="{{ path('app_home') }}#contact">Prendre contact <span aria-hidden="true">↗</span></a>
+        </nav>
+    </div>
+</header>
+<main id="contenu" tabindex="-1">{% block body %}{% endblock %}</main>
+<footer>
+    <div class="container footer-top">
+        <div><a class="brand" href="{{ path('app_home') }}">{{ site_sections.footer.title }}<span>.</span></a><p>{{ site_sections.footer.intro }}</p></div>
+        <nav aria-label="Navigation de pied de page"><a href="{{ path('app_home') }}#histoire">Notre histoire</a><a href="{{ path('app_home') }}#offres">Nos offres</a><a href="{{ path('app_blog') }}">Blog</a><a href="{{ path('app_home') }}#contact">Contact</a></nav>
+    </div>
+    <div class="container footer-bottom"><span>© {{ 'now'|date('Y') }} {{ site_sections.footer.title }}</span><div><a href="{{ path('app_legal') }}">Mentions légales</a><a href="{{ path('app_privacy') }}">Confidentialité</a></div></div>
+</footer>
+</body>
+</html>
