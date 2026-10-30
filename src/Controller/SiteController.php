@@ -41,6 +41,7 @@ final class SiteController extends AbstractController
                     try {
                         $mailer->send((new Email())->from($from)->to($to)->replyTo($data['email'])
                             ->subject('THILA — nouvelle prise de contact')
+                            ->html($this->renderView('emails/contact.html.twig', ['contact' => $data]))
                             ->text("Nom : {$data['name']}\nE-mail : {$data['email']}\nStructure : {$data['organization']}\n\n{$data['message']}"));
                         $this->addFlash('success', 'Merci pour votre message. Nous vous répondrons prochainement.');
                         return $this->redirectToRoute('app_home', ['_fragment' => 'contact'], 303);
