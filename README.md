@@ -77,7 +77,7 @@ La recette visuelle et le périmètre vérifié sont décrits dans [docs/conform
 
 ## GitHub et Hostinger de la cliente
 
-Le raccordement prévu utilise le compte GitHub `edenolam`, le SSH du compte Hostinger de la cliente et le domaine `thila.eu`. Le dépôt `edenolam/thila` et l’accès Git SSH sont confirmés. Le workflow et les scripts sont préparés avec les chemins Hostinger vérifiés ; l’autorisation du dépôt dans le connecteur API et les secrets de production restent à configurer. Voir [docs/github-hostinger.md](docs/github-hostinger.md) pour les secrets, variables, conservation des données et contrôles de livraison.
+Le raccordement prévu utilise le compte GitHub `edenolam`, le SSH du compte Hostinger de la cliente et le domaine `thila.eu`. Le dépôt `edenolam/thila` et l’accès Git SSH sont confirmés. GitHub CLI est autorisé ; l’environnement `production`, le secret SSH et les variables Hostinger sont configurés. La connexion MariaDB doit encore être vérifiée avec `make configure-db` avant activation. Voir [docs/github-hostinger.md](docs/github-hostinger.md) pour les secrets, variables, conservation des données et contrôles de livraison.
 
 `make check` et GitHub utilisent le même `composer check`. Le déploiement après fusion reste désactivé tant que `HOSTINGER_DEPLOY_ENABLED=true` n’est pas défini dans les variables du dépôt.
 

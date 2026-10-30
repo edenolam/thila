@@ -8,7 +8,7 @@ PROD_COMPOSE = $(COMPOSE) --env-file .env.prod.local -f compose.prod.yaml
 
 ARGS ?=
 
-.PHONY: help install up wait down restart status logs shell composer console migrate seed admin cache-clear test check test-deploy demo prod-config prod-up prod-migrate prod-admin prod-down hostinger-package
+.PHONY: help install up wait down restart status logs shell composer console migrate seed admin cache-clear test check test-deploy demo prod-config prod-up prod-migrate prod-admin prod-down hostinger-package configure-db
 
 help: ## Afficher les commandes disponibles
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -91,3 +91,6 @@ prod-down: ## Arrêter la production VPS en conservant les données
 
 hostinger-package: ## Construire l’archive pour l’hébergement PHP mutualisé Hostinger
 	sh scripts/package-hostinger.sh
+
+configure-db: ## Saisir et vérifier la base Hostinger sans afficher son mot de passe
+	python3 scripts/configure-hostinger-db.py $(ARGS)

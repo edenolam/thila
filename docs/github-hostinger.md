@@ -2,19 +2,23 @@
 
 ## État
 
-Le dépôt confirmé est `https://github.com/edenolam/thila`, sur la branche principale `master`. L’accès Git SSH fonctionne et le commit initial du projet est présent à distance. Le connecteur API GitHub utilisé dans cette session renvoie encore 404 pour ce dépôt : son autorisation reste nécessaire pour créer et suivre les PR et les Actions avec cet outil.
+Le dépôt privé `edenolam/thila` utilise `master`. La PR de raccordement Hostinger a été fusionnée. GitHub CLI est maintenant autorisé avec `edenolam` et permet de configurer le dépôt ; le connecteur initial n’est plus nécessaire pour ces opérations.
 
-Le workflow, les scripts et leurs tests sont préparés dans le projet. Les réglages des secrets GitHub et des protections n’ont pas encore été modifiés. Les paramètres vérifiés sont proposés dans la branche `chore/hostinger-thila-eu`, sans fusion sur `master`. La connexion SSH `u206477495@82.25.113.135:65002` avec la clé dédiée fonctionne. L’empreinte du serveur correspond à celle fournie : `SHA256:6bHxo1XFm32AoC4oFzVQSDR6jc+plhuWPr4a//ByGD4`.
+L’environnement GitHub `production` est créé et limité à `master`. Le secret `HOSTINGER_SSH_KEY` et les six variables Hostinger sont enregistrés. Les contrôles SQLite et MariaDB et la préparation d’archive ont réussi sur la fusion ; le job de déploiement avait été ignoré car l’activation n’était pas configurée.
 
-L’inspection en lecture seule a confirmé :
+Sur le serveur, `/home/u206477495/thila/shared/.env.local` est initialisé avec un secret Symfony aléatoire, des permissions 0600 et une connexion MariaDB encore vide. Les dossiers des versions, sauvegardes et photos sont prêts. Le site public contient toujours la page d’accueil Hostinger ; aucune version Symfony n’a été activée.
 
-- dossier public `/home/u206477495/domains/thila.eu/public_html`, contenant uniquement `default.php` de Hostinger ;
-- PHP CLI par défaut 8.3.36, donc insuffisant pour le projet ;
-- PHP 8.4.27 disponible via `/opt/alt/php84/usr/bin/php`, avec les extensions nécessaires ;
-- `composer`, `rsync`, `flock`, `tar` et `curl` disponibles ;
-- dossier privé proposé `/home/u206477495/thila` encore absent.
+La base et l’utilisateur confirmés sont `u206477495_thila`. Il reste à enregistrer et vérifier leur mot de passe. Le contact reste désactivé tant que le SMTP professionnel n’est pas configuré.
 
-Aucun fichier du serveur n’a été modifié pendant ces vérifications. Le binaire PHP 8.4 et les chemins ci-dessus sont les valeurs par défaut du script de déploiement ; les variables GitHub peuvent les surcharger.
+L’inspection réelle a confirmé :
+
+- SSH `u206477495@82.25.113.135:65002` avec une clé dédiée ; empreinte du serveur `SHA256:6bHxo1XFm32AoC4oFzVQSDR6jc+plhuWPr4a//ByGD4` ;
+- dossier public `/home/u206477495/domains/thila.eu/public_html` ;
+- PHP CLI 8.4.27 via `/opt/alt/php84/usr/bin/php` et toutes les extensions nécessaires ;
+- PHP web 8.4.27, extensions, lecture de la configuration privée et écriture des photos vérifiés par une page temporaire immédiatement supprimée ;
+- `composer`, `rsync`, `flock`, `tar` et `curl` disponibles.
+
+L’archive Hostinger ajoute une règle `SetHandler application/x-lsphp84` dans son `.htaccess` pour sélectionner PHP 8.4 côté web, sans modifier la version globale de l’hébergement ni le Docker local.
 
 ## Circuit
 
@@ -132,3 +136,17 @@ ssh -i ~/.ssh/thila_hostinger -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh
 ```
 
 La clé privée locale servira ensuite à renseigner `HOSTINGER_SSH_KEY` dans l’environnement GitHub `production`. Son contenu ne doit pas être envoyé dans la conversation.
+
+## Renseigner le mot de passe MariaDB sans le partager
+
+Dans un terminal local, à la racine du projet :
+
+```bash
+make configure-db
+```
+
+La base et l’utilisateur `u206477495_thila` sont préremplis. Seul le mot de passe est demandé, en saisie masquée. Il transite sur stdin par le SSH vérifié ; il n’est pas écrit dans les arguments de commande ni dans un fichier local. Le serveur vérifie la connexion et l’absence de tables étrangères à THILA, détecte la version MariaDB et met à jour atomiquement la seule ligne `DATABASE_URL` dans le fichier privé. Les autres secrets et les permissions 0600 sont conservés. Une connexion refusée laisse la configuration inchangée.
+
+Pour un autre hôte, utiliser `make configure-db ARGS='--host 127.0.0.1'`. Les options `--database`, `--user` et `--port` sont également disponibles ; le mot de passe ne se transmet pas en option.
+
+Après réussite, vérifier la configuration puis activer la variable du dépôt `HOSTINGER_DEPLOY_ENABLED=true` et lancer le workflow sur `master`. Le SMTP réel et le compte administrateur restent à configurer avant de livrer le contact professionnel à la cliente.
