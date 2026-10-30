@@ -1,19 +1,20 @@
 <?php
+
 namespace App\Controller;
 
 use App\Entity\Article;
 use App\Form\ContactType;
 use App\Service\Content;
-use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\HttpFoundation\{Request, Response};
-use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
-use Psr\Log\LoggerInterface;
 
 final class SiteController extends AbstractController
 {
@@ -33,7 +34,9 @@ final class SiteController extends AbstractController
                 $status = 429;
             } elseif ($form->isValid()) {
                 $data = $form->getData();
-                if ($data['website']) { return $this->redirectToRoute('app_home', ['_fragment' => 'contact'], 303); }
+                if ($data['website']) {
+                    return $this->redirectToRoute('app_home', ['_fragment' => 'contact'], 303);
+                }
                 if (!$enabled) {
                     $this->addFlash('error', 'Le formulaire est en cours de configuration. Aucun message n’a été envoyé.');
                     $status = 503;
@@ -44,6 +47,7 @@ final class SiteController extends AbstractController
                             ->html($this->renderView('emails/contact.html.twig', ['contact' => $data]))
                             ->text("Nom : {$data['name']}\nE-mail : {$data['email']}\nStructure : {$data['organization']}\n\n{$data['message']}"));
                         $this->addFlash('success', 'Merci pour votre message. Nous vous répondrons prochainement.');
+
                         return $this->redirectToRoute('app_home', ['_fragment' => 'contact'], 303);
                     } catch (TransportExceptionInterface $e) {
                         $logger->error('Échec de l’envoi du formulaire de contact.', ['exception' => $e]);
@@ -51,8 +55,11 @@ final class SiteController extends AbstractController
                         $status = 503;
                     }
                 }
-            } else { $status = 422; }
+            } else {
+                $status = 422;
+            }
         }
+
         return $this->render('site/home.html.twig', ['sections' => $content->sections(), 'articles' => $content->articles(limit: 3), 'contact' => $form], new Response(status: $status));
     }
 
@@ -61,12 +68,17 @@ final class SiteController extends AbstractController
     {
         $category = $request->query->getString('categorie');
         $categories = Article::CATEGORIES;
-        if ($category && !in_array($category, $categories, true)) { throw $this->createNotFoundException(); }
+        if ($category && !in_array($category, $categories, true)) {
+            throw $this->createNotFoundException();
+        }
         $page = max(1, $request->query->getInt('page', 1));
         $pages = max(1, (int) ceil($content->countArticles($category ?: null) / 9));
-        if ($page > $pages) { throw $this->createNotFoundException(); }
+        if ($page > $pages) {
+            throw $this->createNotFoundException();
+        }
         $articles = $content->articles($category ?: null, $page, 9);
         $sections = $content->sections();
+
         return $this->render('site/blog.html.twig', compact('articles', 'categories', 'category', 'page', 'pages', 'sections'));
     }
 
@@ -74,7 +86,10 @@ final class SiteController extends AbstractController
     public function article(string $slug, Content $content): Response
     {
         $article = $content->findPublished($slug);
-        if (!$article) { throw $this->createNotFoundException(); }
+        if (!$article) {
+            throw $this->createNotFoundException();
+        }
+
         return $this->render('site/article.html.twig', compact('article'));
     }
 
@@ -82,7 +97,8 @@ final class SiteController extends AbstractController
     #[Route('/confidentialite', name: 'app_privacy', methods: ['GET'])]
     public function legal(Request $request, Content $content): Response
     {
-        $key = $request->attributes->get('_route') === 'app_legal' ? 'legal' : 'privacy';
+        $key = 'app_legal' === $request->attributes->get('_route') ? 'legal' : 'privacy';
+
         return $this->render('site/legal.html.twig', ['section' => $content->sections()[$key] ?? null]);
     }
 
@@ -90,6 +106,7 @@ final class SiteController extends AbstractController
     public function robots(Content $content): Response
     {
         $body = $content->isDemo() ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nDisallow: /admin\nDisallow: /connexion\nSitemap: ".$this->generateUrl('app_sitemap', [], 0)."\n";
+
         return new Response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 

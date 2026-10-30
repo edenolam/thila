@@ -8,7 +8,7 @@ PROD_COMPOSE = $(COMPOSE) --env-file .env.prod.local -f compose.prod.yaml
 
 ARGS ?=
 
-.PHONY: help install up wait down restart status logs shell composer console migrate seed admin cache-clear test check test-deploy demo prod-config prod-up prod-migrate prod-admin prod-down hostinger-package configure-db
+.PHONY: help install up wait down restart status logs shell composer console migrate seed admin cache-clear test check lint-php fix-php analyse test-deploy demo prod-config prod-up prod-migrate prod-admin prod-down hostinger-package configure-db
 
 help: ## Afficher les commandes disponibles
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -66,6 +66,15 @@ test: ## Préparer la base de test isolée et exécuter PHPUnit
 check: ## Exécuter les mêmes contrôles que GitHub et valider le schéma de développement
 	$(APP) composer check
 	$(CONSOLE) doctrine:schema:validate
+
+lint-php: ## Vérifier le style PHP et l’indentation (conventions Symfony)
+	$(APP) composer lint:php
+
+fix-php: ## Corriger automatiquement le style PHP et l’indentation
+	$(APP) composer fix:php
+
+analyse: ## Analyser le code et les tests avec PHPStan (niveau 6)
+	$(APP) composer analyse
 
 test-deploy: ## Tester la livraison et les retours arrière simulés (sans connexion SSH)
 	$(APP) composer test-deploy

@@ -1,18 +1,43 @@
 <?php
+
 namespace App\Controller\Admin;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
+
 use App\Entity\Section;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
-use EasyCorp\Bundle\EasyAdminBundle\Config\{Actions, Action, Crud};
-use EasyCorp\Bundle\EasyAdminBundle\Field\{TextField, TextareaField, TextEditorField, ImageField};
+use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Validator\Constraints\Image;
+
+/** @extends AbstractCrudController<Section> */
 final class SectionCrudController extends AbstractCrudController
 {
     private const LABELS = ['hero' => 'Accueil · introduction et photo', 'vision' => 'Notre vision', 'vision_quote' => 'Notre vision · citation', 'values' => 'Accueil · les trois valeurs', 'offers' => 'Nos offres · introduction', 'entrepreneurs' => 'Offre · entrepreneurs', 'structures' => 'Offre · structures', 'organizations' => 'Offre · organisations', 'approach' => 'Notre approche · introduction', 'understand' => 'Approche · comprendre', 'reframe' => 'Approche · repenser', 'create' => 'Approche · créer', 'story' => 'Notre histoire · texte et portrait', 'founder' => 'Notre histoire · signature', 'journal' => 'Accueil · introduction du blog', 'blog' => 'Page Blog · introduction', 'footer' => 'Pied de page', 'seo' => 'Référencement · titre et description', 'legal' => 'Mentions légales', 'privacy' => 'Confidentialité'];
-    public function __construct(#[Autowire(env: 'resolve:PUBLIC_DIR')] private string $publicDir) {}
-    public static function getEntityFqcn(): string { return Section::class; }
-    public function configureCrud(Crud $crud): Crud { return $crud->setEntityLabelInPlural('contenus du site')->setEntityLabelInSingular('contenu')->setSearchFields(['title', 'code', 'intro'])->setDefaultSort(['code' => 'ASC']); }
-    public function configureActions(Actions $actions): Actions { return $actions->disable(Action::NEW, Action::DELETE, Action::BATCH_DELETE); }
+
+    public function __construct(#[Autowire(env: 'resolve:PUBLIC_DIR')] private string $publicDir)
+    {
+    }
+
+    public static function getEntityFqcn(): string
+    {
+        return Section::class;
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud->setEntityLabelInPlural('contenus du site')->setEntityLabelInSingular('contenu')->setSearchFields(['title', 'code', 'intro'])->setDefaultSort(['code' => 'ASC']);
+    }
+
+    public function configureActions(Actions $actions): Actions
+    {
+        return $actions->disable(Action::NEW, Action::DELETE, Action::BATCH_DELETE);
+    }
+
     public function configureFields(string $pageName): iterable
     {
         $section = $this->getContext()?->getEntity()?->getInstance();

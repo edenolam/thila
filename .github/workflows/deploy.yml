@@ -47,7 +47,8 @@ jobs:
           coverage: none
       - run: composer install --no-interaction --prefer-dist --no-progress
       - run: docker compose config --quiet
-      - run: composer check
+      - name: Vérifier le style PHP, l’analyse statique et les tests
+        run: composer check
 
   package:
     name: Préparer la livraison

@@ -1,17 +1,33 @@
 <?php
+
 namespace App\Controller\Admin;
-use App\Entity\{Article, Section};
-use EasyCorp\Bundle\EasyAdminBundle\Attribute\{AdminDashboard, AdminRoute};
+
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
-use EasyCorp\Bundle\EasyAdminBundle\Config\{Dashboard, MenuItem};
 use Symfony\Component\HttpFoundation\Response;
+
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
 final class DashboardController extends AbstractDashboardController
 {
-    public function index(): Response { return $this->render('admin/dashboard.html.twig'); }
+    public function index(): Response
+    {
+        return $this->render('admin/dashboard.html.twig');
+    }
+
     #[AdminRoute(path: '/guide', name: 'guide', options: ['methods' => ['GET']])]
-    public function guide(): Response { return $this->render('admin/guide.html.twig'); }
-    public function configureDashboard(): Dashboard { return Dashboard::new()->setTitle('THILA · Administration')->setLocales(['fr']); }
+    public function guide(): Response
+    {
+        return $this->render('admin/guide.html.twig');
+    }
+
+    public function configureDashboard(): Dashboard
+    {
+        return Dashboard::new()->setTitle('THILA · Administration')->setLocales(['fr']);
+    }
+
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Tableau de bord', 'fa fa-home');
