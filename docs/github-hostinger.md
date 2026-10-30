@@ -4,7 +4,7 @@
 
 Le dépôt confirmé est `https://github.com/edenolam/thila`, sur la branche principale `master`. L’accès Git SSH fonctionne et le commit initial du projet est présent à distance. Le connecteur API GitHub utilisé dans cette session renvoie encore 404 pour ce dépôt : son autorisation reste nécessaire pour créer et suivre les PR et les Actions avec cet outil.
 
-Le workflow, les scripts et leurs tests sont préparés dans le projet. Aucun dépôt distant, secret GitHub ou réglage de protection n’a encore été modifié. La connexion SSH `u206477495@82.25.113.135:65002` avec la clé dédiée fonctionne. L’empreinte du serveur correspond à celle fournie : `SHA256:6bHxo1XFm32AoC4oFzVQSDR6jc+plhuWPr4a//ByGD4`.
+Le workflow, les scripts et leurs tests sont préparés dans le projet. Les réglages des secrets GitHub et des protections n’ont pas encore été modifiés. Les paramètres vérifiés sont proposés dans la branche `chore/hostinger-thila-eu`, sans fusion sur `master`. La connexion SSH `u206477495@82.25.113.135:65002` avec la clé dédiée fonctionne. L’empreinte du serveur correspond à celle fournie : `SHA256:6bHxo1XFm32AoC4oFzVQSDR6jc+plhuWPr4a//ByGD4`.
 
 L’inspection en lecture seule a confirmé :
 
