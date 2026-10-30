@@ -1,6 +1,6 @@
 # Circuit de livraison THILA
 
-Le projet de la cliente est hébergé sur son compte Hostinger et son domaine `thila.eu`. Le dépôt GitHub appartient à `edenolam` ; le nom `thila` est proposé, à confirmer. Les identifiants Hostinger du projet `repassage` ne doivent pas être réutilisés.
+Le projet de la cliente est hébergé sur son compte Hostinger et son domaine `thila.eu`. Le dépôt GitHub est `edenolam/thila`. Les identifiants Hostinger du projet `repassage` ne doivent pas être réutilisés.
 
 Chaque changement passe par une branche dédiée et une pull request vers la branche principale `master`, comme dans `repassage`. Aucun push direct du code sur cette branche. Pour le premier raccordement, partir d’un dépôt privé initialisé avec un README, puis créer la branche de livraison du projet.
 
