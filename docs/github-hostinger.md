@@ -2,9 +2,19 @@
 
 ## État
 
-Le compte GitHub connecté a été identifié comme `edenolam`. Le nom de dépôt proposé est `edenolam/thila`, privé : il reste à confirmer et à rendre accessible. Aucun dépôt n’est actuellement visible par la connexion GitHub disponible dans cette session. Le dossier local n’était pas encore un dépôt Git au début de cette préparation.
+Le dépôt confirmé est `https://github.com/edenolam/thila`, sur la branche principale `master`. L’accès Git SSH fonctionne et le commit initial du projet est présent à distance. Le connecteur API GitHub utilisé dans cette session renvoie encore 404 pour ce dépôt : son autorisation reste nécessaire pour créer et suivre les PR et les Actions avec cet outil.
 
-Le workflow, les scripts et leurs tests sont préparés dans le projet. Aucun dépôt distant, secret GitHub, réglage de protection ou serveur de la cliente n’a encore été modifié. Les coordonnées SSH ont été fournies : `u206477495@82.25.113.135`, port `65002`. Les chemins réels restent à identifier. La première tentative en lecture seule s’est arrêtée avant authentification, car la clé d’hôte ED25519 n’est pas encore vérifiée sur cette machine ; aucune modification du serveur n’a eu lieu.
+Le workflow, les scripts et leurs tests sont préparés dans le projet. Les réglages des secrets GitHub et des protections n’ont pas encore été modifiés. Les paramètres vérifiés sont proposés dans la branche `chore/hostinger-thila-eu`, sans fusion sur `master`. La connexion SSH `u206477495@82.25.113.135:65002` avec la clé dédiée fonctionne. L’empreinte du serveur correspond à celle fournie : `SHA256:6bHxo1XFm32AoC4oFzVQSDR6jc+plhuWPr4a//ByGD4`.
+
+L’inspection en lecture seule a confirmé :
+
+- dossier public `/home/u206477495/domains/thila.eu/public_html`, contenant uniquement `default.php` de Hostinger ;
+- PHP CLI par défaut 8.3.36, donc insuffisant pour le projet ;
+- PHP 8.4.27 disponible via `/opt/alt/php84/usr/bin/php`, avec les extensions nécessaires ;
+- `composer`, `rsync`, `flock`, `tar` et `curl` disponibles ;
+- dossier privé proposé `/home/u206477495/thila` encore absent.
+
+Aucun fichier du serveur n’a été modifié pendant ces vérifications. Le binaire PHP 8.4 et les chemins ci-dessus sont les valeurs par défaut du script de déploiement ; les variables GitHub peuvent les surcharger.
 
 ## Circuit
 
@@ -19,7 +29,7 @@ Les PR n’ont pas accès à la clé de production et ne déclenchent pas de liv
 
 ## Dépôt GitHub
 
-Créer ou identifier le dépôt privé, puis autoriser l’application GitHub connectée à y accéder. Initialiser la branche principale `master` avec un README si le dépôt est neuf ; le code du projet arrive ensuite dans une branche et une PR.
+Le dépôt et sa branche `master` existent déjà. Autoriser l’application GitHub connectée à accéder à `edenolam/thila`, puis proposer les évolutions dans une branche et une PR.
 
 Dans les paramètres du dépôt :
 
@@ -35,7 +45,7 @@ La disponibilité des protections dépend des fonctionnalités du compte GitHub 
 | Nom | Contenu |
 | --- | --- |
 | `HOSTINGER_SSH_KEY` | Clé privée dédiée au déploiement de THILA, dont la clé publique est autorisée sur le compte Hostinger de la cliente |
-| `HOSTINGER_KNOWN_HOSTS` | Entrée SSH vérifiée pour le serveur et le port de la cliente |
+| `HOSTINGER_KNOWN_HOSTS` | Facultatif : entrée SSH vérifiée. En son absence, le workflow utilise `config/hostinger_known_hosts`, dont l’empreinte a été confirmée |
 
 Ne pas réutiliser la clé ou le `known_hosts` de `repassage` par simple copie. Vérifier l’empreinte de l’hôte avec celle indiquée dans le hPanel de la cliente. La clé privée se renseigne dans GitHub, jamais dans le code, les logs ou la conversation.
 
@@ -46,9 +56,9 @@ Ne pas réutiliser la clé ou le `known_hosts` de `repassage` par simple copie. 
 | `HOSTINGER_HOST` | `82.25.113.135` (valeur par défaut du script) |
 | `HOSTINGER_PORT` | `65002` |
 | `HOSTINGER_USER` | `u206477495` (valeur par défaut du script) |
-| `HOSTINGER_PUBLIC_DIR` | Chemin absolu exact de la racine publique de `thila.eu` |
-| `HOSTINGER_APP_ROOT` | Dossier privé THILA, hors du dossier public et distinct de celui-ci |
-| `HOSTINGER_PHP_BIN` | Binaire PHP 8.4, par exemple `php` si c’est la version sélectionnée |
+| `HOSTINGER_PUBLIC_DIR` | `/home/u206477495/domains/thila.eu/public_html` |
+| `HOSTINGER_APP_ROOT` | `/home/u206477495/thila` (dossier privé à préparer) |
+| `HOSTINGER_PHP_BIN` | `/opt/alt/php84/usr/bin/php` ; ne pas utiliser `php`, actuellement en 8.3 |
 
 Exemples de **structure**, à vérifier avant toute utilisation :
 
@@ -105,6 +115,20 @@ make test-deploy
 
 Les simulations exécutent le véritable script d’activation avec des services remplacés localement : réussite, échec de migration, échec du contrôle de version, échec de l’accueil. Elles vérifient la conservation de la configuration et des photos, la suppression de la maintenance et le maintien du dossier public physique.
 
-Ces tests ne valident pas l’accès SSH réel, les permissions Hostinger, le DNS, le certificat, le cache PHP de l’hébergement ni le SMTP de la cliente.
+L’accès SSH réel, les chemins et le binaire PHP 8.4 ont été inspectés séparément. Les tests simulés ne valident pas les permissions d’écriture, le DNS, le certificat, le cache PHP web ni le SMTP de la cliente. La version PHP utilisée par le site web doit aussi être réglée sur 8.4 dans hPanel avant publication.
 
 Références : [environnements GitHub Actions](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments), [accès SSH Hostinger](https://www.hostinger.com/support/1583645-how-to-enable-ssh-access-in-hostinger/).
+
+## Clé SSH dédiée préparée localement
+
+La paire de clés se trouve dans `~/.ssh/thila_hostinger` et `~/.ssh/thila_hostinger.pub`. La clé privée n’est pas dans le projet et ne doit jamais y être copiée. Seule la clé publique doit être importée et autorisée dans le hPanel de la cliente.
+
+Empreinte de cette **clé cliente de déploiement** : `SHA256:ZhGPpKS02aj28UeRoDeiLuCXhzJlgqsophXFmT8Mm7w`. Elle est distincte de l’empreinte du serveur donnée plus haut.
+
+Après autorisation, inspection avec la clé dédiée et l’hôte vérifié :
+
+```bash
+ssh -i ~/.ssh/thila_hostinger -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/thila_hostinger_known_hosts -o StrictHostKeyChecking=yes -p 65002 u206477495@82.25.113.135
+```
+
+La clé privée locale servira ensuite à renseigner `HOSTINGER_SSH_KEY` dans l’environnement GitHub `production`. Son contenu ne doit pas être envoyé dans la conversation.

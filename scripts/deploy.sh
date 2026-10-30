@@ -3,10 +3,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 HOSTINGER_HOST=${HOSTINGER_HOST:-82.25.113.135}
 HOSTINGER_USER=${HOSTINGER_USER:-u206477495}
-: "${HOSTINGER_PUBLIC_DIR:?Chemin public de thila.eu manquant}"
-: "${HOSTINGER_APP_ROOT:?Dossier privé THILA manquant}"
+HOSTINGER_PUBLIC_DIR=${HOSTINGER_PUBLIC_DIR:-/home/u206477495/domains/thila.eu/public_html}
+HOSTINGER_APP_ROOT=${HOSTINGER_APP_ROOT:-/home/u206477495/thila}
 port=${HOSTINGER_PORT:-65002}
-php_bin=${HOSTINGER_PHP_BIN:-php}
+php_bin=${HOSTINGER_PHP_BIN:-/opt/alt/php84/usr/bin/php}
 release="${GITHUB_SHA:?GITHUB_SHA requis}-${GITHUB_RUN_ID:?GITHUB_RUN_ID requis}-${GITHUB_RUN_ATTEMPT:-1}"
 [[ "$release" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]]
 [[ "$HOSTINGER_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
