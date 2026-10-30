@@ -41,10 +41,17 @@ final class SiteTest extends WebTestCase
         $client = static::createClient();
         static::getContainer()->get('limiter.contact')->create('127.0.0.1')->reset();
         $crawler = $client->request('GET', '/');
-        $form = $crawler->selectButton('Envoyer mon message ↗')->form(['contact[name]' => 'Nina', 'contact[email]' => 'nina@example.test', 'contact[message]' => 'Bonjour, je souhaite échanger sur un atelier.']);
+        $message = "Bonjour, je souhaite échanger sur un atelier.\n<script>alert('test')</script>";
+        $form = $crawler->selectButton('Envoyer mon message ↗')->form(['contact[name]' => 'Nina', 'contact[email]' => 'nina@example.test', 'contact[organization]' => 'THILA & partenaires', 'contact[message]' => $message]);
         $client->submit($form);
         self::assertResponseRedirects('/#contact', 303); self::assertEmailCount(1);
         $email = self::getMailerMessage(); self::assertEmailAddressContains($email, 'Reply-To', 'nina@example.test');
+        self::assertStringContainsString($message, $email->getTextBody());
+        self::assertStringContainsString('THILA &amp; partenaires', $email->getHtmlBody());
+        self::assertStringContainsString('mailto:nina@example.test', $email->getHtmlBody());
+        self::assertStringContainsString('<br', $email->getHtmlBody());
+        self::assertStringContainsString('&lt;script&gt;', $email->getHtmlBody());
+        self::assertStringNotContainsString('<script>', $email->getHtmlBody());
         $client->followRedirect(); self::assertSelectorTextContains('[role="status"]', 'Merci pour votre message');
         $client->request('POST', '/', ['contact' => ['name' => 'Nina', 'email' => 'nina@example.test', 'message' => 'Message sans jeton de sécurité.']]); self::assertResponseStatusCodeSame(422);
     }
