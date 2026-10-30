@@ -1,11 +1,19 @@
 <?php
+
 declare(strict_types=1);
+
 namespace App\Migrations;
+
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
+
 final class Version20261029162552 extends AbstractMigration
 {
-    public function getDescription(): string { return 'Création du blog, des contenus éditables et des administrateurs (SQLite / MariaDB).'; }
+    public function getDescription(): string
+    {
+        return 'Création du blog, des contenus éditables et des administrateurs (SQLite / MariaDB).';
+    }
+
     public function up(Schema $schema): void
     {
         $initial = new Schema();
@@ -38,10 +46,15 @@ final class Version20261029162552 extends AbstractMigration
         $user->addColumn('email', 'string', ['length' => 180]);
         $user->addUniqueIndex(['email'], 'UNIQ_8D93D649E7927C74');
         $user->addColumn('password', 'string', ['length' => 255]);
-        foreach ($initial->toSql($this->connection->getDatabasePlatform()) as $sql) { $this->addSql($sql); }
+        foreach ($initial->toSql($this->connection->getDatabasePlatform()) as $sql) {
+            $this->addSql($sql);
+        }
     }
+
     public function down(Schema $schema): void
     {
-        foreach (['article', 'section', 'user'] as $table) { $this->addSql('DROP TABLE '.$this->connection->getDatabasePlatform()->quoteIdentifier($table)); }
+        foreach (['article', 'section', 'user'] as $table) {
+            $this->addSql('DROP TABLE '.$this->connection->getDatabasePlatform()->quoteIdentifier($table));
+        }
     }
 }

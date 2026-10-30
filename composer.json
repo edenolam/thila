@@ -69,8 +69,16 @@
         ],
         "test": "bash scripts/test.sh",
         "test-deploy": "bash tests/shell/deploy.sh",
+        "lint:php": "@php vendor/bin/php-cs-fixer fix --dry-run --diff --sequential",
+        "fix:php": "@php vendor/bin/php-cs-fixer fix --sequential",
+        "analyse": [
+            "@php bin/console cache:warmup --env=test --no-interaction",
+            "@php vendor/bin/phpstan analyse --no-progress --memory-limit=512M"
+        ],
         "check": [
             "@composer validate --no-check-publish",
+            "@lint:php",
+            "@analyse",
             "@php bin/console lint:yaml config .github",
             "@php bin/console lint:twig templates",
             "@php bin/console lint:container",
@@ -88,6 +96,10 @@
         }
     },
     "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3",
+        "phpstan/phpstan": "^2",
+        "phpstan/phpstan-doctrine": "^2",
+        "phpstan/phpstan-symfony": "^2",
         "phpunit/phpunit": "^11.5",
         "symfony/browser-kit": "7.4.*",
         "symfony/css-selector": "7.4.*"
