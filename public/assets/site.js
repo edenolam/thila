@@ -38,6 +38,7 @@ if (blogList && window.fetch && window.AbortController) {
     // Conserver la hauteur évite que le navigateur remonte quand il y a moins de cartes.
     results.style.minHeight = `${results.getBoundingClientRect().height}px`;
     results.setAttribute('aria-busy', 'true');
+    feedback.classList.remove('is-error');
     feedback.textContent = '';
 
     try {
@@ -70,6 +71,7 @@ if (blogList && window.fetch && window.AbortController) {
       feedback.textContent = count ? `${count} article${count > 1 ? 's' : ''} affiché${count > 1 ? 's' : ''}.` : 'Aucun article dans cette catégorie.';
     } catch (error) {
       if (error.name !== 'AbortError') {
+        feedback.classList.add('is-error');
         feedback.textContent = 'Impossible de charger les articles. Merci de réessayer.';
       }
     } finally {
