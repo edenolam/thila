@@ -35,6 +35,11 @@
         <div class="offer-grid">{% for code in ['entrepreneurs', 'structures', 'organizations'] %}{% set offer = sections[code] %}
             <article class="offer-card"><p class="offer-number">{{ offer.eyebrow }}</p><h3>{{ offer.title }}</h3><p>{{ offer.intro }}</p><div class="rich-text">{{ offer.content|editorial_html(3) }}</div><a class="text-link offer-cta" href="#contact" data-contact-audience="{{ offer.title }}">{{ offer.buttonLabel }} <span aria-hidden="true">↗</span></a></article>
         {% endfor %}</div>
+        <nav class="service-links" aria-label="Découvrir les formats THILA">
+            <a class="text-link" href="{{ path('app_accompaniment') }}">Découvrir les accompagnements →</a>
+            <a class="text-link" href="{{ path('app_workshops') }}">Découvrir les ateliers →</a>
+            <a class="text-link" href="{{ path('app_conferences') }}">Découvrir les conférences →</a>
+        </nav>
     </div>
 </section>
 <section class="section approach" id="approche" aria-labelledby="approach-title">

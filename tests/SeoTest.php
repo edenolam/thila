@@ -8,6 +8,36 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class SeoTest extends WebTestCase
 {
+    public function testThreeServicePagesAreLinkedAndListedInSitemap(): void
+    {
+        $client = static::createClient();
+        $paths = [
+            '/accompagnement-entrepreneurs-neurodivergents',
+            '/ateliers-neurodiversite-accessibilite-cognitive',
+            '/conferences-neurodiversite-entrepreneuriat-inclusif',
+        ];
+        $client->request('GET', '/');
+        foreach ($paths as $path) {
+            self::assertSelectorExists('#offres a[href="'.$path.'"]');
+        }
+        $titles = [];
+        foreach ($paths as $path) {
+            $crawler = $client->request('GET', $path);
+            self::assertResponseIsSuccessful();
+            self::assertSelectorCount(1, 'h1');
+            self::assertSelectorCount(2, '.service-links a');
+            self::assertSelectorExists('.service-page a[href="/#contact"]');
+            self::assertSelectorExists('link[rel="canonical"][href="http://localhost'.$path.'"]');
+            self::assertStringContainsString('France', $crawler->filter('meta[name="description"]')->attr('content'));
+            $titles[] = $crawler->filter('title')->text();
+        }
+        self::assertCount(3, array_unique($titles));
+        $client->request('GET', '/sitemap.xml');
+        foreach ($paths as $path) {
+            self::assertStringContainsString('http://localhost'.$path, $client->getResponse()->getContent());
+        }
+    }
+
     public function testHomepageStructuredDataAndLoginIndexing(): void
     {
         $client = static::createClient();

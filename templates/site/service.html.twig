@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ section.title }} | THILA{% endblock %}
+{% block description %}{{ section.intro }}{% endblock %}
+{% block body %}
+<section class="section service-page">
+    <div class="container reading">
+        <a class="text-link" href="{{ path('app_home') }}#offres">← Nos offres</a>
+        <p class="eyebrow line">{{ section.eyebrow }}</p>
+        <h1>{{ section.title }}</h1>
+        <p class="lead">{{ section.intro }}</p>
+        <div class="rich-text">{{ section.content|editorial_html(2) }}</div>
+        <p><a class="button" href="{{ path('app_home') }}#contact">{{ section.buttonLabel }} ↗</a></p>
+        <nav class="service-links" aria-label="Découvrir les autres formats THILA">
+            {% if app.request.attributes.get('_route') != 'app_accompaniment' %}<a class="text-link" href="{{ path('app_accompaniment') }}">Accompagnements →</a>{% endif %}
+            {% if app.request.attributes.get('_route') != 'app_workshops' %}<a class="text-link" href="{{ path('app_workshops') }}">Ateliers →</a>{% endif %}
+            {% if app.request.attributes.get('_route') != 'app_conferences' %}<a class="text-link" href="{{ path('app_conferences') }}">Conférences →</a>{% endif %}
+        </nav>
+    </div>
+</section>
+{% endblock %}

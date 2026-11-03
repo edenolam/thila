@@ -34,9 +34,9 @@ Les contenus enregistrés dans EasyAdmin ne sont pas écrasés par ces modificat
 
 ## À travailler avec THILA
 
-1. Confirmer le territoire visé et les prestations prioritaires : conseil,
-   accompagnements, ateliers, formations ou conférences. Ne pas ajouter de ville
-   ou de qualification non confirmée.
+1. Positionnement confirmé par Julien : toute la France, avec les trois formats
+   accompagnements, ateliers et conférences, tous importants. Ne pas ajouter de
+   ville, de certification ou de modalité d’intervention non confirmée.
 2. Définir les intentions de recherche autour de l’entrepreneuriat neuro-inclusif,
    de l’accessibilité cognitive et de l’accompagnement des entrepreneurs
    neurodivergents ; relier chaque intention à un contenu utile et vérifié.
@@ -64,3 +64,15 @@ Les contenus enregistrés dans EasyAdmin ne sont pas écrasés par ces modificat
 
 Ces améliorations aident les moteurs à interpréter le site ; elles ne garantissent
 ni son indexation, ni une position, ni l’affichage d’un résultat enrichi.
+
+## Pages des trois formats
+
+Une page administrable est ajoutée pour chaque format, avec une présentation
+spécifique, des liens depuis les offres de l’accueil, des liens entre formats,
+un accès au contact et une entrée dans le sitemap. Les contenus sont initialisés
+par `app:seed-content` pendant le déploiement, sans écraser les textes existants.
+La migration `Version20261103190000` remplace uniquement les anciens titre et
+description SEO par défaut par le positionnement commun des trois formats. Les
+métadonnées personnalisées sont conservées. La signature visuelle de l’accueil
+reste inchangée. Les modalités, tarifs et disponibilités restent à préciser lors
+du contact ; aucune présence physique ou prestation à distance n’est présumée.
