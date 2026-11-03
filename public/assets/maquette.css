@@ -9,7 +9,7 @@ html { scroll-padding-top: 112px; }
 .header .nav { padding-block: 8px; }
 .header .brand-header { width: 180px; height: 76px; background: transparent; }
 .header .brand-header img { position: static; width: 100%; height: 100%; object-fit: contain; transform: none; }
-footer .brand-logo { width: 240px; height: 168px; margin-bottom: 20px; background: transparent; }
+footer .brand-logo { width: 180px; height: 126px; margin-bottom: 20px; background: transparent; }
 footer .brand-logo img { mix-blend-mode: lighten; }
 @media(max-width:900px) { html { scroll-padding-top: 100px; } .header .brand-header { width: 140px; height: 56px; } }
 .hero-grid { grid-template-columns: 1.15fr 1fr; min-height: 650px; gap: 62px; }
