@@ -26,7 +26,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="header">
     <div class="container nav">
-        <a class="brand brand-logo" href="{{ path('app_home') }}" aria-label="THILA — Accueil"><img src="{{ asset('assets/brand/thila-logo.png') }}" alt="THILA — Une autre façon d’habiter le monde" width="1536" height="1024" fetchpriority="high"></a>
+        <a class="brand brand-logo brand-header" href="{{ path('app_home') }}" aria-label="THILA — Accueil"><img src="{{ asset('assets/brand/thila-header.png') }}" alt="THILA" width="1981" height="794" fetchpriority="high"></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
         <nav id="navigation" aria-label="Navigation principale">
             <a href="{{ path('app_home') }}" {% if app.request.attributes.get('_route') == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
