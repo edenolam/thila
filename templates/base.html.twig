@@ -26,7 +26,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="header">
     <div class="container nav">
-        <a class="brand" href="{{ path('app_home') }}" aria-label="THILA — Accueil">THILA<span>.</span></a>
+        <a class="brand brand-logo" href="{{ path('app_home') }}" aria-label="THILA — Accueil"><img src="{{ asset('assets/brand/thila-logo.png') }}" alt="THILA — Une autre façon d’habiter le monde" width="1536" height="1024" fetchpriority="high"></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true">☰</span></button>
         <nav id="navigation" aria-label="Navigation principale">
             <a href="{{ path('app_home') }}" {% if app.request.attributes.get('_route') == 'app_home' %}aria-current="page"{% endif %}>Accueil</a>
@@ -41,7 +41,7 @@
 <main id="contenu" tabindex="-1">{% block body %}{% endblock %}</main>
 <footer>
     <div class="container footer-top">
-        <div><a class="brand" href="{{ path('app_home') }}">{{ site_sections.footer.title }}<span>.</span></a><p>{{ site_sections.footer.intro }}</p></div>
+        <div><a class="brand brand-logo" href="{{ path('app_home') }}" aria-label="THILA — Accueil"><img src="{{ asset('assets/brand/thila-logo.png') }}" alt="THILA — Une autre façon d’habiter le monde" width="1536" height="1024" loading="lazy"></a><p>{{ site_sections.footer.intro }}</p></div>
         <nav aria-label="Navigation de pied de page"><a href="{{ path('app_home') }}#histoire">Notre histoire</a><a href="{{ path('app_home') }}#offres">Nos offres</a><a href="{{ path('app_blog') }}">Blog</a><a href="{{ path('app_home') }}#contact">Contact</a></nav>
     </div>
     <div class="container footer-bottom"><span>© {{ 'now'|date('Y') }} {{ site_sections.footer.title }}</span><div><a href="{{ path('app_legal') }}">Mentions légales</a><a href="{{ path('app_privacy') }}">Confidentialité</a></div></div>
