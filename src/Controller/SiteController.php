@@ -63,6 +63,24 @@ final class SiteController extends AbstractController
         return $this->render('site/home.html.twig', ['sections' => $content->sections(), 'articles' => $content->articles(limit: 3), 'contact' => $form], new Response(status: $status));
     }
 
+    #[Route('/accompagnement-entrepreneurs-neurodivergents', name: 'app_accompaniment', methods: ['GET'])]
+    #[Route('/ateliers-neurodiversite-accessibilite-cognitive', name: 'app_workshops', methods: ['GET'])]
+    #[Route('/conferences-neurodiversite-entrepreneuriat-inclusif', name: 'app_conferences', methods: ['GET'])]
+    public function service(Request $request, Content $content): Response
+    {
+        $code = match ($request->attributes->get('_route')) {
+            'app_accompaniment' => 'service_accompaniment',
+            'app_workshops' => 'service_workshops',
+            default => 'service_conferences',
+        };
+        $section = $content->sections()[$code] ?? null;
+        if (!$section) {
+            throw $this->createNotFoundException();
+        }
+
+        return $this->render('site/service.html.twig', ['section' => $section]);
+    }
+
     #[Route('/blog', name: 'app_blog', methods: ['GET'])]
     public function blog(Request $request, Content $content): Response
     {
