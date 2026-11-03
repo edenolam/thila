@@ -105,7 +105,7 @@ final class SiteController extends AbstractController
     #[Route('/robots.txt', name: 'app_robots', methods: ['GET'])]
     public function robots(Content $content): Response
     {
-        $body = $content->isDemo() ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nDisallow: /admin\nDisallow: /connexion\nSitemap: ".$this->generateUrl('app_sitemap', [], 0)."\n";
+        $body = $content->isDemo() ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nDisallow: /admin\nSitemap: ".$this->generateUrl('app_sitemap', [], 0)."\n";
 
         return new Response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
