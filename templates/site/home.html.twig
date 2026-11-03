@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 {% import 'site/_macros.html.twig' as ui %}
 {% form_theme contact 'form/site.html.twig' %}
+{% block structured_data %}{% if not site_content.demo %}{% include 'seo/organization.html.twig' %}{% endif %}{% endblock %}
 {% block body %}
 {% set hero = sections.hero %}
 <section class="hero" aria-labelledby="hero-title">

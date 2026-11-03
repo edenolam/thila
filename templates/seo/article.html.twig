@@ -1,0 +1,33 @@
+{% set article_url = url('app_article', {slug: article.slug}) %}
+{% set data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'BlogPosting',
+            '@id': article_url ~ '#article',
+            mainEntityOfPage: article_url,
+            url: article_url,
+            headline: article.title,
+            description: article.excerpt,
+            articleSection: article.category,
+            inLanguage: 'fr-FR',
+            publisher: {
+                '@type': 'Organization',
+                '@id': url('app_home') ~ '#organization',
+                name: 'THILA',
+                url: url('app_home'),
+                logo: {'@type': 'ImageObject', url: absolute_url(asset('assets/brand/thila-header.png'))}
+            }
+        }|merge(article.publishedAt ? {datePublished: article.publishedAt|date('c')} : {})|merge(article.image ? {image: absolute_url(asset('uploads/images/' ~ article.image))} : {}),
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                {'@type': 'ListItem', position: 1, name: 'Accueil', item: url('app_home')},
+                {'@type': 'ListItem', position: 2, name: 'Blog', item: url('app_blog')},
+                {'@type': 'ListItem', position: 3, name: article.title, item: article_url}
+            ]
+        }
+    ]
+} %}
+{# JSON_HEX_* prevents editorial text from closing the script element. #}
+<script type="application/ld+json">{{ data|json_encode(15)|raw }}</script>

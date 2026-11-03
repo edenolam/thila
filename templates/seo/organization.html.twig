@@ -1,0 +1,24 @@
+{% set home_url = url('app_home') %}
+{% set data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'Organization',
+            '@id': home_url ~ '#organization',
+            name: 'THILA',
+            url: home_url,
+            description: site_sections.seo.intro,
+            logo: absolute_url(asset('assets/brand/thila-header.png')),
+            email: 'contact@thila.eu'
+        },
+        {
+            '@type': 'WebSite',
+            '@id': home_url ~ '#website',
+            url: home_url,
+            name: 'THILA',
+            inLanguage: 'fr-FR',
+            publisher: {'@id': home_url ~ '#organization'}
+        }
+    ]
+} %}
+<script type="application/ld+json">{{ data|json_encode(15)|raw }}</script>

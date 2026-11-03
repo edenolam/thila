@@ -14,7 +14,15 @@
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
     <meta property="og:url" content="{{ block('canonical') }}">
     <meta property="og:locale" content="fr_FR">
-    {% block social_image %}{% endblock %}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ block('title') }}">
+    <meta name="twitter:description" content="{{ block('description') }}">
+    {% block social_image %}
+        <meta property="og:image" content="{{ absolute_url(asset('assets/brand/thila-logo.png')) }}">
+        <meta property="og:image:alt" content="THILA — Une autre façon d’habiter le monde">
+        <meta name="twitter:image" content="{{ absolute_url(asset('assets/brand/thila-logo.png')) }}">
+    {% endblock %}
+    {% block structured_data %}{% endblock %}
     {% block robots %}{% if site_content.demo %}<meta name="robots" content="noindex,nofollow">{% endif %}{% endblock %}
     <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml">
     <link rel="preload" href="{{ asset('assets/fonts/cormorant-latin.woff2') }}" as="font" type="font/woff2" crossorigin>

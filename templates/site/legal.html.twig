@@ -1,3 +1,4 @@
 {% extends 'base.html.twig' %}
 {% block title %}{{ section ? section.title : 'Informations' }} | THILA{% endblock %}
+{% block description %}{% if app.request.attributes.get('_route') == 'app_privacy' %}Comment THILA utilise les données du formulaire de contact, protège vos informations et vous permet d’exercer vos droits.{% else %}Informations légales du site THILA : éditeur, direction de la publication, hébergement et propriété intellectuelle.{% endif %}{% endblock %}
 {% block body %}<section class="legal-page"><div class="container page-intro"><div class="reading"><p class="eyebrow line">THILA · Informations</p><h1>{{ section ? section.title : 'Informations à venir' }}</h1>{% if section %}<p class="lead">{{ section.intro }}</p><div class="rich-text">{{ section.content|editorial_html(2) }}</div>{% endif %}<a class="text-link" href="{{ path('app_home') }}">← Retour à l’accueil</a></div></div></section>{% endblock %}

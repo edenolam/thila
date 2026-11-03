@@ -60,7 +60,7 @@ if (blogList && window.fetch && window.AbortController) {
       });
       if (pushHistory) history.pushState(null, '', url);
       document.title = page.title;
-      for (const selector of ['link[rel="canonical"]', 'meta[property="og:url"]']) {
+      for (const selector of ['link[rel="canonical"]', 'meta[property="og:url"]', 'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[name="description"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]']) {
         const current = document.querySelector(selector);
         const next = page.querySelector(selector);
         const attribute = selector.startsWith('link') ? 'href' : 'content';
