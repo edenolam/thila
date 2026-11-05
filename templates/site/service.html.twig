@@ -1,13 +1,15 @@
 {% extends 'base.html.twig' %}
+{% import 'site/_macros.html.twig' as ui %}
 {% block title %}{{ section.title }} | THILA{% endblock %}
 {% block description %}{{ section.intro }}{% endblock %}
 {% block body %}
-<section class="section service-page">
+<section class="section service-page {{ ui.text_class(section) }}" style="{{ ui.theme_style(section) }}">
     <div class="container reading">
         <a class="text-link" href="{{ path('app_home') }}#offres">← Nos offres</a>
         <p class="eyebrow line">{{ section.eyebrow }}</p>
         <h1>{{ section.title }}</h1>
         <p class="lead">{{ section.intro }}</p>
+        {% if section.image %}<img class="service-image" src="{{ asset('uploads/images/' ~ section.image) }}" alt="{{ section.imageAlt }}" width="960" height="600" loading="lazy">{% endif %}
         <div class="rich-text">{{ section.content|editorial_html(2) }}</div>
         <p><a class="button" href="{{ path('app_home') }}#contact">{{ section.buttonLabel }} ↗</a></p>
         <nav class="service-links" aria-label="Découvrir les autres formats THILA">

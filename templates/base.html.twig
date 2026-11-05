@@ -1,4 +1,5 @@
 {% set site_sections = site_content.sections %}
+{% import 'site/_macros.html.twig' as theme %}
 <!doctype html>
 <html lang="fr">
 <head>
@@ -47,9 +48,9 @@
     </div>
 </header>
 <main id="contenu" tabindex="-1">{% block body %}{% endblock %}</main>
-<footer>
+<footer class="{{ theme.text_class(site_sections.footer) }}" style="{{ theme.theme_style(site_sections.footer) }}">
     <div class="container footer-top">
-        <div><a class="brand brand-logo" href="{{ path('app_home') }}" aria-label="THILA — Accueil"><img src="{{ asset('assets/brand/thila-logo.png') }}" alt="THILA — Une autre façon d’habiter le monde" width="1536" height="1024" loading="lazy"></a><p>{{ site_sections.footer.intro }}</p></div>
+        <div><a class="brand brand-logo {{ site_sections.footer.backgroundLight ? 'brand-footer-light' : '' }}" href="{{ path('app_home') }}" aria-label="THILA — Accueil"><img src="{{ asset(site_sections.footer.backgroundLight ? 'assets/brand/thila-header.png' : 'assets/brand/thila-logo.png') }}" alt="THILA" width="{{ site_sections.footer.backgroundLight ? 1981 : 1536 }}" height="{{ site_sections.footer.backgroundLight ? 794 : 1024 }}" loading="lazy"></a><p>{{ site_sections.footer.intro }}</p></div>
         <nav aria-label="Navigation de pied de page"><a href="{{ path('app_home') }}#histoire">Notre histoire</a><a href="{{ path('app_home') }}#offres">Nos offres</a><a href="{{ path('app_blog') }}">Blog</a><a href="{{ path('app_home') }}#contact">Contact</a></nav>
     </div>
     <div class="container footer-bottom"><span>© {{ 'now'|date('Y') }} {{ site_sections.footer.title }}</span><div><a href="{{ path('app_legal') }}">Mentions légales</a><a href="{{ path('app_privacy') }}">Confidentialité</a></div></div>
