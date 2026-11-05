@@ -3,7 +3,7 @@
 {% block description %}{% if category %}Retrouvez les articles THILA consacrés à {{ category|lower }} : analyses et réflexions pour un entrepreneuriat accessible et inclusif.{% else %}{{ sections.blog.intro }}{% endif %}{% if page > 1 %} Page {{ page }}.{% endif %}{% endblock %}
 {% block canonical %}{{ url('app_blog', (category ? {categorie: category} : {})|merge(page > 1 ? {page: page} : {})) }}{% endblock %}
 {% block body %}
-<section class="blog-hero"><div class="container"><a class="text-link" href="{{ path('app_home') }}">← Retour à l’accueil</a><p class="eyebrow line">{{ sections.blog.eyebrow }}</p><h1>{{ ui.title(sections.blog.title) }}</h1><p class="lead">{{ sections.blog.intro }}</p></div></section>
+<section class="blog-hero {{ ui.text_class(sections.blog) }}" style="{{ ui.theme_style(sections.blog) }}"><div class="container"><a class="text-link" href="{{ path('app_home') }}">← Retour à l’accueil</a><p class="eyebrow line">{{ sections.blog.eyebrow }}</p><h1>{{ ui.title(sections.blog.title) }}</h1><p class="lead">{{ sections.blog.intro }}</p></div></section>
 <section class="container blog-list" aria-label="Articles du blog">
     <nav class="filters" aria-label="Catégories d’articles"><a href="{{ path('app_blog') }}" {% if not category %}aria-current="page"{% endif %}>Tous les articles</a>{% for item in categories %}<a href="{{ path('app_blog', {categorie: item}) }}" {% if category == item %}aria-current="page"{% endif %}>{{ item }}</a>{% endfor %}</nav>
     <div id="blog-results" tabindex="-1">

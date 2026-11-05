@@ -85,6 +85,50 @@ class Section
     #[ORM\Column(type: 'string', length: 255, nullable: true)]
     private ?string $image = null;
 
+    #[ORM\Column(length: 7, nullable: true)]
+    #[Assert\Regex(pattern: '/^#[0-9a-fA-F]{6}$/', message: 'Choisissez une couleur au format #RRGGBB.')]
+    private ?string $textColor = null;
+
+    #[ORM\Column(length: 7, nullable: true)]
+    #[Assert\Regex(pattern: '/^#[0-9a-fA-F]{6}$/', message: 'Choisissez une couleur au format #RRGGBB.')]
+    private ?string $backgroundColor = null;
+
+    public function getTextColor(): ?string
+    {
+        return $this->textColor;
+    }
+
+    public function setTextColor(?string $color): self
+    {
+        $this->textColor = $color;
+
+        return $this;
+    }
+
+    public function getBackgroundColor(): ?string
+    {
+        return $this->backgroundColor;
+    }
+
+    public function isBackgroundLight(): bool
+    {
+        if (!preg_match('/^#[0-9a-fA-F]{6}$/', $this->backgroundColor ?? '')) {
+            return false;
+        }
+        $red = hexdec(substr($this->backgroundColor, 1, 2));
+        $green = hexdec(substr($this->backgroundColor, 3, 2));
+        $blue = hexdec(substr($this->backgroundColor, 5, 2));
+
+        return (299 * $red + 587 * $green + 114 * $blue) / 1000 > 150;
+    }
+
+    public function setBackgroundColor(?string $color): self
+    {
+        $this->backgroundColor = $color;
+
+        return $this;
+    }
+
     public function getImage(): ?string
     {
         return $this->image;

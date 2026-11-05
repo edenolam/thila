@@ -1,4 +1,9 @@
 /* Maquette THILA : dispositions, couleurs et hiérarchie des pages fournies. */
+.theme-text { color: var(--custom-text); }
+.theme-text :where(h1,h2,h3,h4,p,em,b,cite,.lead,.eyebrow,.text-link,.keywords,.signature) { color: var(--custom-text) !important; }
+.offer-image { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 22px; }
+.service-image { width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: 440px; object-fit: cover; margin-bottom: 32px; }
+footer .brand-logo.brand-footer-light img { position: static; width: 100%; height: 100%; object-fit: contain; transform: none; mix-blend-mode: normal; }
 .service-links { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 32px; }
 .service-page h1 { font-size: clamp(36px, 4.5vw, 62px); overflow-wrap: anywhere; }
 .service-page .eyebrow { margin-top: 28px; }

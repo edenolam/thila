@@ -4,3 +4,5 @@
 {% if article.image %}<img class="{{ class }}" src="{{ asset('uploads/images/' ~ article.image) }}" alt="{{ article.imageAlt }}" loading="lazy" width="1120" height="520">
 {% else %}<img class="{{ class }}" src="{{ asset('assets/reference/' ~ references[article.category]|default('entrepreneuriat') ~ '.jpg') }}" alt="" loading="lazy" width="560" height="260">{% endif %}
 {% endmacro %}
+{% macro theme_style(section) %}{% if section.backgroundColor|default('') matches '/^#[0-9a-fA-F]{6}$/' %}background:{{ section.backgroundColor }};{% endif %}{% if section.textColor|default('') matches '/^#[0-9a-fA-F]{6}$/' %}--custom-text:{{ section.textColor }};{% endif %}{% endmacro %}
+{% macro text_class(section) %}{% if section.textColor|default('') matches '/^#[0-9a-fA-F]{6}$/' %}theme-text{% endif %}{% endmacro %}
