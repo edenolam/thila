@@ -72,6 +72,12 @@ final class SiteTest extends WebTestCase
         $email = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $email);
         self::assertEmailAddressContains($email, 'Reply-To', 'nina@example.test');
+        self::assertCount(1, $email->getAttachments());
+        $logo = $email->getAttachments()[0];
+        self::assertSame('inline', $logo->getDisposition());
+        self::assertSame('thila-logo', $logo->getName());
+        self::assertSame(file_get_contents(dirname(__DIR__).'/public/assets/brand/thila-header.png'), $logo->getBody());
+        self::assertStringContainsString('src="cid:thila-logo"', $email->getHtmlBody());
         self::assertStringContainsString($message, $email->getTextBody());
         self::assertStringContainsString('THILA &amp; partenaires', $email->getHtmlBody());
         self::assertStringContainsString('mailto:nina@example.test', $email->getHtmlBody());
