@@ -23,7 +23,8 @@ final class SiteController extends AbstractController
         #[Autowire(service: 'limiter.contact')] RateLimiterFactory $limiter,
         #[Autowire(env: 'bool:CONTACT_ENABLED')] bool $enabled,
         #[Autowire(env: 'CONTACT_FROM')] string $from,
-        #[Autowire(env: 'CONTACT_TO')] string $to, LoggerInterface $logger): Response
+        #[Autowire(env: 'CONTACT_TO')] string $to, LoggerInterface $logger,
+        #[Autowire(env: 'resolve:PUBLIC_DIR')] string $publicDir): Response
     {
         $form = $this->createForm(ContactType::class);
         $form->handleRequest($request);
@@ -44,6 +45,7 @@ final class SiteController extends AbstractController
                     try {
                         $mailer->send((new Email())->from($from)->to($to)->replyTo($data['email'])
                             ->subject('THILA — nouvelle prise de contact')
+                            ->embedFromPath($publicDir.'/assets/brand/thila-header.png', 'thila-logo', 'image/png')
                             ->html($this->renderView('emails/contact.html.twig', ['contact' => $data]))
                             ->text("Nom : {$data['name']}\nE-mail : {$data['email']}\nStructure : {$data['organization']}\n\n{$data['message']}"));
                         $this->addFlash('success', 'Merci pour votre message. Nous vous répondrons prochainement.');
